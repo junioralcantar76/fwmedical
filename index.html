@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="F&W Medical - Tudo em Material Hospitalar em Ipaumirim, Ceará."/>
+  <title>F&W Medical | Material Hospitalar — Ipaumirim, CE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --azul: #1A2A6C;
+      --azul-medio: #263580;
+      --turquesa: #2EC4B6;
+      --branco: #FFFFFF;
+      --cinza-bg: #F7F9FC;
+      --cinza-linha: #E4EAF2;
+      --texto-suave: #5A6A8A;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'DM Sans',sans-serif; background:var(--branco); color:var(--azul); overflow-x:hidden; }
+
+    /* NAVBAR */
+    #navbar {
+      position:fixed; top:0; left:0; right:0; z-index:1000;
+      background:var(--branco); border-bottom:1px solid var(--cinza-linha);
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 6%; height:76px; transition:box-shadow 0.3s;
+    }
+    #navbar.scrolled { box-shadow:0 2px 20px rgba(26,42,108,0.10); }
+    .nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+    .nav-logo img { height:54px; width:auto; object-fit:contain; }
+    .nav-logo-text { display:flex; flex-direction:column; line-height:1.2; }
+    .nav-logo-text strong { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; color:var(--azul); letter-spacing:0.3px; }
+    .nav-logo-text span { font-size:0.65rem; font-weight:400; color:var(--texto-suave); letter-spacing:1.5px; text-transform:uppercase; }
+    .nav-links { display:flex; align-items:center; gap:36px; list-style:none; }
+    .nav-links a { text-decoration:none; color:var(--texto-suave); font-size:0.88rem; font-weight:500; transition:color 0.2s; }
+    .nav-links a:hover { color:var(--azul); }
+    .nav-cta {
+      background:var(--azul) !important; color:var(--branco) !important;
+      padding:10px 24px; border-radius:6px; font-weight:600 !important;
+      font-size:0.85rem !important; display:flex; align-items:center; gap:8px;
+      transition:background 0.2s !important;
+    }
+    .nav-cta:hover { background:var(--azul-medio) !important; }
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+    .hamburger span { display:block; width:24px; height:2px; background:var(--azul); border-radius:2px; }
+
+    /* HERO */
+    #hero {
+      min-height:100vh; background:var(--cinza-bg);
+      display:flex; align-items:center; padding:100px 6% 60px;
+      position:relative; overflow:hidden;
+    }
+    #hero::before {
+      content:''; position:absolute; left:0; top:0; bottom:0;
+      width:5px; background:var(--turquesa);
+    }
+    #hero::after {
+      content:''; position:absolute; right:0; top:0;
+      width:42%; height:100%; background:var(--branco);
+      clip-path:polygon(8% 0, 100% 0, 100% 100%, 0% 100%);
+    }
+    .hero-inner {
+      display:flex; align-items:center; justify-content:space-between;
+      gap:48px; max-width:1200px; width:100%; margin:0 auto; position:relative; z-index:1;
+    }
+    .hero-content { max-width:560px; animation:fadeUp 0.7s ease both; }
+    .hero-tag {
+      display:inline-flex; align-items:center; gap:8px;
+      color:var(--turquesa); font-size:0.78rem; font-weight:600;
+      letter-spacing:2.5px; text-transform:uppercase; margin-bottom:20px;
+    }
+    .hero-tag::before { content:''; display:block; width:28px; height:2px; background:var(--turquesa); }
+    .hero-content h1 {
+      font-family:'Playfair Display',serif; font-size:clamp(2.4rem,5vw,3.6rem);
+      font-weight:700; color:var(--azul); line-height:1.15; margin-bottom:22px;
+    }
+    .hero-content h1 em { font-style:normal; color:var(--turquesa); }
+    .hero-content p {
+      font-size:1.05rem; color:var(--texto-suave); line-height:1.75;
+      margin-bottom:40px; font-weight:300; max-width:460px;
+    }
+    .hero-btns { display:flex; gap:14px; flex-wrap:wrap; }
+    .btn-primary {
+      display:inline-flex; align-items:center; gap:10px;
+      background:var(--azul); color:var(--branco);
+      font-family:'DM Sans',sans-serif; font-weight:600; font-size:0.92rem;
+      padding:14px 30px; border-radius:6px; text-decoration:none;
+      transition:background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background:var(--azul-medio); transform:translateY(-2px); }
+    .btn-wpp {
+      display:inline-flex; align-items:center; gap:10px;
+      background:transparent; color:var(--azul);
+      font-family:'DM Sans',sans-serif; font-weight:600; font-size:0.92rem;
+      padding:13px 30px; border-radius:6px; border:1.5px solid var(--cinza-linha);
+      text-decoration:none; transition:border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .btn-wpp i { color:#25D366; }
+    .btn-wpp:hover { border-color:var(--turquesa); color:var(--turquesa); transform:translateY(-2px); }
+    .hero-visual { flex-shrink:0; width:clamp(220px,32vw,360px); animation:fadeUp 0.9s ease 0.15s both; position:relative; z-index:1; }
+    .hero-visual img { width:100%; height:auto; object-fit:contain; }
+    .hero-stats { display:flex; gap:40px; margin-top:48px; padding-top:36px; border-top:1px solid var(--cinza-linha); }
+    .stat h3 { font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:700; color:var(--azul); line-height:1; }
+    .stat h3 span { color:var(--turquesa); }
+    .stat p { font-size:0.78rem; color:var(--texto-suave); font-weight:400; margin-top:4px; }
+
+    /* DIFERENCIAIS */
+    #diferenciais { background:var(--branco); padding:90px 6%; }
+    .section-header { max-width:520px; margin:0 auto 60px; text-align:center; }
+    .section-tag { display:inline-block; color:var(--turquesa); font-size:0.75rem; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:14px; }
+    .section-title { font-family:'Playfair Display',serif; font-size:clamp(1.7rem,3.5vw,2.4rem); font-weight:700; color:var(--azul); line-height:1.2; }
+    .diferenciais-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:2px; max-width:1100px; margin:0 auto; background:var(--cinza-linha); border:1px solid var(--cinza-linha); }
+    .card-dif { background:var(--branco); padding:40px 32px; transition:background 0.25s; position:relative; }
+    .card-dif::before { content:''; position:absolute; top:0; left:0; width:0; height:3px; background:var(--turquesa); transition:width 0.35s; }
+    .card-dif:hover::before { width:100%; }
+    .card-dif:hover { background:var(--cinza-bg); }
+    .card-dif .num { font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:700; color:var(--cinza-linha); line-height:1; margin-bottom:18px; }
+    .card-dif h3 { font-size:1rem; font-weight:600; color:var(--azul); margin-bottom:10px; }
+    .card-dif p { font-size:0.88rem; color:var(--texto-suave); line-height:1.7; font-weight:300; }
+
+    /* CATEGORIAS */
+    #categorias { background:var(--cinza-bg); padding:90px 6%; }
+    .categorias-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:16px; max-width:1100px; margin:0 auto; }
+    .card-cat { background:var(--branco); border:1px solid var(--cinza-linha); border-radius:8px; padding:30px 20px; text-align:center; text-decoration:none; transition:border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
+    .card-cat:hover { border-color:var(--turquesa); transform:translateY(-4px); box-shadow:0 8px 28px rgba(26,42,108,0.09); }
+    .card-cat i { font-size:1.8rem; color:var(--turquesa); margin-bottom:12px; display:block; }
+    .card-cat span { font-size:0.85rem; font-weight:600; color:var(--azul); }
+
+    /* LOCALIZAÇÃO */
+    #localizacao { background:var(--azul); padding:90px 6%; }
+    #localizacao .section-tag { color:var(--turquesa); }
+    #localizacao .section-title { color:var(--branco); }
+    .loc-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; max-width:1100px; margin:0 auto; align-items:start; }
+    .loc-items { display:flex; flex-direction:column; gap:28px; }
+    .loc-item { display:flex; align-items:flex-start; gap:18px; padding-bottom:28px; border-bottom:1px solid rgba(255,255,255,0.08); }
+    .loc-item:last-child { border-bottom:none; padding-bottom:0; }
+    .loc-icon { width:44px; height:44px; flex-shrink:0; border:1px solid rgba(46,196,182,0.3); border-radius:6px; display:flex; align-items:center; justify-content:center; }
+    .loc-icon i { color:var(--turquesa); font-size:1rem; }
+    .loc-item h4 { font-size:0.72rem; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--turquesa); margin-bottom:5px; }
+    .loc-item p, .loc-item a { font-size:0.95rem; color:rgba(255,255,255,0.75); font-weight:300; line-height:1.6; text-decoration:none; transition:color 0.2s; }
+    .loc-item a:hover { color:var(--turquesa); }
+    .mapa-box { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.10); border-radius:8px; height:320px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; }
+    .mapa-box i { font-size:2rem; color:rgba(46,196,182,0.4); }
+    .mapa-box p { font-size:0.8rem; font-weight:300; color:rgba(255,255,255,0.3); text-align:center; line-height:1.6; }
+
+    /* FOOTER */
+    footer { background:#0f1a42; padding:36px 6% 24px; }
+    .footer-inner { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px; padding-bottom:24px; border-bottom:1px solid rgba(255,255,255,0.07); margin-bottom:20px; }
+    .footer-inner img { height:52px; width:auto; object-fit:contain; }
+    .social-links { display:flex; gap:12px; }
+    .social-links a { width:38px; height:38px; border:1px solid rgba(255,255,255,0.12); border-radius:6px; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.5); font-size:0.95rem; text-decoration:none; transition:border-color 0.2s, color 0.2s; }
+    .social-links a:hover { border-color:var(--turquesa); color:var(--turquesa); }
+    .footer-copy { font-size:0.78rem; color:rgba(255,255,255,0.3); font-weight:300; text-align:center; }
+
+    /* WHATSAPP */
+    .wpp-float { position:fixed; bottom:28px; right:28px; z-index:9999; width:54px; height:54px; background:#25D366; border-radius:50%; display:flex; align-items:center; justify-content:center; text-decoration:none; box-shadow:0 4px 20px rgba(37,211,102,0.4); transition:transform 0.2s; }
+    .wpp-float:hover { transform:scale(1.1); }
+    .wpp-float i { color:#fff; font-size:1.5rem; }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+    @media (max-width:900px) {
+      .nav-links { display:none; }
+      .hamburger { display:flex; }
+      .nav-links.open { display:flex; flex-direction:column; position:absolute; top:76px; left:0; right:0; background:var(--branco); border-bottom:1px solid var(--cinza-linha); padding:20px 6%; gap:18px; }
+      .hero-inner { flex-direction:column; }
+      .hero-visual { width:180px; margin:0 auto; }
+      .hero-stats { gap:24px; flex-wrap:wrap; }
+      .loc-grid { grid-template-columns:1fr; }
+      #hero::after { display:none; }
+      #hero::before { display:none; }
+    }
+    @media (max-width:500px) { .hero-btns { flex-direction:column; } }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">
+      <img src="fw.png" alt="F&W Medical"/>
+      <div class="nav-logo-text">
+        <strong>F&amp;W Medical</strong>
+        <span>Material Hospitalar</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hero">Início</a></li>
+      <li><a href="#diferenciais">Sobre</a></li>
+      <li><a href="#categorias">Produtos</a></li>
+      <li><a href="#localizacao">Localização</a></li>
+      <li><a href="https://wa.me/558899519814" class="nav-cta" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-tag">Ipaumirim - Ceará / Centro</div>
+        <h1>Tudo em <em>Material</em> Hospitalar</h1>
+        <p>A F&W Medical oferece produtos médicos e hospitalares de qualidade para profissionais de saúde, clínicas e famílias de Ipaumirim e região.</p>
+        <div class="hero-btns">
+          <a href="#categorias" class="btn-primary"><i class="fas fa-th-large"></i> Ver Produtos</a>
+          <a href="https://wa.me/5588999519814" class="btn-wpp" target="_blank"><i class="fab fa-whatsapp"></i> Fale conosco</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><h3>+<span>500</span></h3><p>Produtos disponíveis</p></div>
+          <div class="stat"><h3><span>100</span>%</h3><p>Qualidade garantida</p></div>
+          <div class="stat"><h3>+<span>5</span></h3><p>Anos no mercado</p></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="fw.png" alt="F&W Medical"/>
+      </div>
+    </div>
+  </section>
+
+  <section id="diferenciais">
+    <div class="section-header">
+      <span class="section-tag">Por que nos escolher</span>
+      <h2 class="section-title">Nossos Diferenciais</h2>
+    </div>
+    <div class="diferenciais-grid">
+      <div class="card-dif"><div class="num">01</div><h3>Produtos de Qualidade</h3><p>Trabalhamos apenas com fornecedores certificados e produtos aprovados pelos órgãos reguladores.</p></div>
+      <div class="card-dif"><div class="num">02</div><h3>Grande Variedade</h3><p>Descartáveis, equipamentos, ortopedia, higiene e muito mais — tudo no mesmo lugar.</p></div>
+      <div class="card-dif"><div class="num">03</div><h3>Atendimento Dedicado</h3><p>Equipe pronta para orientar e encontrar o produto certo para cada necessidade.</p></div>
+      <div class="card-dif"><div class="num">04</div><h3>Referência na Região</h3><p>No centro de Ipaumirim, atendendo profissionais e famílias com agilidade.</p></div>
+    </div>
+  </section>
+
+  <section id="categorias">
+    <div class="section-header">
+      <span class="section-tag">O que você encontra aqui</span>
+      <h2 class="section-title">Nossas Categorias</h2>
+    </div>
+    <div class="categorias-grid">
+      <a href="#" class="card-cat"><i class="fas fa-syringe"></i><span>Descartáveis</span></a>
+      <a href="#" class="card-cat"><i class="fas fa-stethoscope"></i><span>Equipamentos</span></a>
+      <a href="#" class="card-cat"><i class="fas fa-wheelchair"></i><span>Ortopedia</span></a>
+      <a href="#" class="card-cat"><i class="fas fa-pump-soap"></i><span>Higiene</span></a>
+      <a href="#" class="card-cat"><i class="fas fa-bed-pulse"></i><span>Mobiliário</span></a>
+      <a href="#" class="card-cat"><i class="fas fa-pills"></i><span>Outros</span></a>
+    </div>
+  </section>
+
+  <section id="localizacao">
+    <div class="section-header" style="margin-bottom:52px;">
+      <span class="section-tag">Onde estamos</span>
+      <h2 class="section-title">Venha nos Visitar</h2>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-items">
+        <div class="loc-item">
+          <div class="loc-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div><h4>Endereço</h4><p>Rua Prefeito Alexandre Gonçalves 
+                                  N°  221 <br> Centro, Ipaumirim – CE</p></div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-icon"><i class="fab fa-whatsapp"></i></div>
+          <div><h4>WhatsApp</h4><p><a href="https://wa.me/88999519814" target="_blank">(88) 9 9951-9814</a></p></div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-icon"><i class="fas fa-phone"></i></div>
+          <div><h4>Telefone</h4><p><a href="tel:+5588999519814">(88) 9 9951-9814</a></p></div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-icon"><i class="fas fa-clock"></i></div>
+          <div><h4>Horário de Funcionamento</h4><p>Seg a Sex: 08h – 17h<br>Sábado: 08h – 12h</p></div>
+        </div>
+      </div>
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3943.06!2d-38.7205548!3d-6.7879712!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7a389006a0a966d%3A0xccf186a83ef194a3!2sF%20%26%20W_MEDICAL!5e0!3m2!1spt-BR!2sbr!4v1700000000000"
+        style="width:100%;height:320px;border:0;border-radius:8px;"
+        allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <img src="fw.png" alt="F&W Medical"/>
+      <div class="social-links">
+        <a href="https://www.instagram.com/few_medical?igsh=MWl0bHB6NHNuajV6Ng==" title="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="#" title="Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://wa.me/5588999519814" title="WhatsApp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <p class="footer-copy">&copy; 2025 F&W Medical · Ipaumirim – CE · Todos os direitos reservados.</p>
+  </footer>
+
+  <a href="https://wa.me/5588999519814" class="wpp-float" target="_blank" title="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+    });
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+    });
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.style.animation = 'fadeUp 0.55s ease both'; obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.card-dif, .card-cat').forEach(el => { el.style.opacity='0'; obs.observe(el); });
+  </script>
+</body>
+</html>
